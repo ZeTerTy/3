@@ -3,24 +3,32 @@ package com.sibsutis.devices;
 import com.sibsutis.Printable;
 
 public abstract class Device implements Printable {
-    protected String manufacturer;
-    protected double price;
-    protected String serialNumber;
+    private int id;        
+    private int price;    
+    private String ip;     
     
-    public Device(String manufacturer, double price, String serialNumber) {
-        this.manufacturer = manufacturer;
+    public Device(int id, int price, String ip) {
+        this.id = id;
         this.price = price;
-        this.serialNumber = serialNumber;
+        this.ip = ip;
     }
     
-    public abstract void getInfo();
+    public abstract String getDeviceType();
+    
+    public int getId() { return id; }
+    public int getPrice() { return price; }
+    public String getIp() { return ip; }
     
     @Override
-    public void print() {
-        System.out.println("Device: " + manufacturer + ", Price: " + price);
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Device device = (Device) obj;
+        return id == device.id;
     }
     
-    public String getManufacturer() { return manufacturer; }
-    public double getPrice() { return price; }
-    public String getSerialNumber() { return serialNumber; }
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
 }
