@@ -61,34 +61,5 @@ public class DataContainer<T> {
 
 
 
-    public static void main(String[] args) {
-        System.out.println("=== Test convert method ===");
-        
-        // Создаем контейнер с Integer
-        DataContainer<Integer> intContainer = new DataContainer<>(123, "Number");
-        System.out.println("Original: " + intContainer);
-        
-        // Преобразуем Integer → String
-        DataContainer<String> stringContainer = intContainer.convert(
-            num -> "Number is: " + num,  // Function<Integer, String>
-            "String from number"
-        );
-        System.out.println("Converted: " + stringContainer);
-        
-        System.out.println("\n=== Test factory method ===");
-        
-        // Создаем через фабричный метод
-        DataContainer<Double> doubleContainer = 
-            DataContainer.createDefault(99.9, "Factory made");
-        System.out.println("Factory created: " + doubleContainer);
-        
-        // Еще пример преобразования String → Integer (длина строки)
-        DataContainer<String> textContainer = new DataContainer<>("Hello", "Text");
-        DataContainer<Integer> lengthContainer = textContainer.convert(
-            str -> str.length(),  // Function<String, Integer>
-            "Text length"
-        );
-        System.out.println("\nText: " + textContainer.getData());
-        System.out.println("Length: " + lengthContainer.getData());
-    }
+
 }
